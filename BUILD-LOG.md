@@ -1,6 +1,6 @@
 # Build Log - Team 4 (Pixel Steppe Studio, Variant 2)
 
 ## Week 10 - Milestone 1 (by 13 December)
-- **Vitalina Shemetova (`@algolot`) - Member 1 (Linux Node, Services & Bash Automation):** Prepared Ubuntu Server node requirements (`KimAmirOSA25`), planned internal Git + staging web server layout and Bash automation structure (`scripts/bash/`).
-- **Inzhu Jazylbekova (`@soeoeoeoeoe`) - Member 2 (Windows Node, PowerShell Automation & Verification):** Prepared Windows 11 node requirements (`lab02-windows`), planned PowerShell onboarding/inventory workflow (`scripts/powershell/`) and cross-node connectivity verification.
-- **Kim Amir (`@suffocation25`) - Member 3 (Network, Architecture & Docs):** Created repository `osarch-capstone-team4`, invited team members, built directory layout, configured VirtualBox `LabNet` (`10.0.2.0/24`), authored `README.md`, `docs/architecture.md`, `docs/decisions.md`, and `BUILD-LOG.md`.
+- **Vitalina Shemetova (`@algolot`) - Member 1 (Linux & Core Services):** Deployed Ubuntu Server `26.04 LTS` VM (`KimAmirOSA25`), configured Host-Only (`192.168.56.10/24`) + NAT networking, verified Linux -> Windows `ping 192.168.56.101`, documented Decision 2 (Gitea + Nginx stack).
+- **Inzhu Jazylbekova (`@soeoeoeoeoe`) - Member 2 (Windows & Automation):** Deployed Windows 11 Enterprise VM (`lab02-windows`), configured Host-Only (`192.168.56.101/24`) + NAT (`10.0.2.3/24`), enabled ICMP rule in Windows Firewall, verified Windows -> Linux `ping 192.168.56.10`, prepared screenshots for `evidence/screenshots/`.
+- **Kim Amir (`@suffocation25`) - Member 3 (Network, Architecture & Docs):** Created public repository `osarch-capstone-team4` and added team members, built directory layout, authored `README.md`, `docs/architecture.md`, Decision 1 (Host-Only + NAT) and Client Gap in `docs/decisions.md`, and initialized `BUILD-LOG.md`.

@@ -1,52 +1,57 @@
 # Network & System Architecture - Pixel Steppe Studio (Variant 2)
 
 ## 1. Studio Target Topology (15 Workstations -> Central Linux Server)
-Pixel Steppe Studio employs 15 people (7 web developers, 4 designers on Windows, 2 project managers, 1 sales, 1 founder). All workstations connect through the internal studio LAN (`10.0.2.0/24`) to a central Linux server providing:
-- **Internal Git Server** - replaces ad-hoc ZIP sharing in Telegram with centralized version control.
-- **Staging Web Server** - allows PMs, designers, sales, founder, and clients to preview sites on the LAN before production release.
+Pixel Steppe Studio has 15 employees: 7 web developers, 4 designers (on Windows), 2 project managers, 1 sales manager, and 1 founder. All desks connect to the internal studio LAN (`192.168.56.0/24`) to reach the central Ubuntu Server (`192.168.56.10`):
+- **Internal Git Server (Gitea):** Centralized code hosting and SSH/HTTP repository access for developers and designers.
+- **Staging Web Server (Nginx):** Internal preview environment reachable via browser from every workstation (developers, designers, PMs, sales, and founder).
 
 ```text
 [ 7x Web Devs ]    [ 4x Designers (Win 11) ]    [ 2x PM / 1x Sales / 1x Founder ]
        \                      |                                 /
         +---------------------+--------------------------------+
                               |
-                 [ Studio LAN: 10.0.2.0/24 ]
+            [ Internal Studio LAN: 192.168.56.0/24 ]
                               |
               +-------------------------------+
-              | Linux Server (KimAmirOSA25)   |
-              | - Internal Git Server         |
-              | - Staging Web Server          |
+              | Ubuntu Server (192.168.56.10) |
+              | - Internal Git Server (Gitea) |
+              | - Staging Web Server (Nginx)  |
               +-------------------------------+
 ```
 
-## 2. Virtual Lab Implementation (VirtualBox 7.2.20)
+## 2. Virtual Lab Implementation (VirtualBox 7.2.20 - Host-Only + NAT)
 - **Physical Host:** ASUS TUF F15 FX507ZV4 (Windows 11)
 - **Hypervisor:** Oracle VirtualBox `7.2.20`
-- **Virtual Network:** NAT Network `LabNet` (`10.0.2.0/24`) - enables direct L2/L3 connectivity between guest nodes while providing outbound NAT internet access for package installation.
+- **Dual-Network Design:**
+  1. **Host-Only Network (`192.168.56.0/24`, mask `255.255.255.0`, no default gateway):** Dedicated private LAN for east-west traffic between the Windows workstation (`192.168.56.101`) and the Ubuntu server (`192.168.56.10`), plus direct browser/SSH testing from the host.
+  2. **NAT Interface (`10.0.2.0/24`, mask `255.255.255.0`, gateway `10.0.2.1`):** Outbound internet access for OS updates, `apt` packages, and tooling without exposing internal services to external networks.
 
-| Node | Owner Role | OS / Version | Subnet & IPv4 | Hardware / Notes |
-| --- | --- | --- | --- | --- |
-| `KimAmirOSA25` (user `amir`) | Member 1 (Linux Server: Git + Staging) | Ubuntu Server `26.04.1 LTS` | `LabNet` (`10.0.2.0/24`) | VirtualBox Linux guest |
-| `lab02-windows` | Member 2 (Staff Windows Workstation) | Windows 11 Enterprise (Evaluation) | `LabNet` (`10.0.2.0/24`), IP: `10.0.2.4` | 8 vCPU allocated (scaled 2 -> 4 -> 8 vCPU for boot stability) |
+| Node | Owner | OS / Version | Adapter 1 (NAT - Internet) | Adapter 2 (Host-Only - Studio LAN) | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `KimAmirOSA25` (user `amir`) | Member 1 | Ubuntu Server `26.04 LTS` | `10.0.2.0/24` (GW `10.0.2.1`) | **`192.168.56.10/24`** | Hosts internal Git (Gitea) & Staging (Nginx) |
+| `lab02-windows` | Member 2 | Windows 11 Enterprise (Eval) | `10.0.2.3/24` (GW `10.0.2.1`) | **`192.168.56.101/24`** (`Ethernet 2`) | 8 vCPU allocated; ICMP allowed in Windows Firewall |
 
 ```text
-+-------------------------------------------------------------------+
-| Physical Host: ASUS TUF F15 FX507ZV4 (Windows 11)                 |
-| Hypervisor: Oracle VirtualBox 7.2.20                              |
-|                                                                   |
-|  +-------------------------------------------------------------+  |
-|  | VirtualBox NAT Network: LabNet (10.0.2.0/24)                |  |
-|  |                                                             |  |
-|  |   +---------------------------+     +---------------------+ |  |
-|  |   | KimAmirOSA25 (Linux)      |<--->| lab02-windows       | |  |
-|  |   | Ubuntu Server 26.04.1 LTS | ICMP| Win 11 Enterprise   | |  |
-|  |   | Subnet: 10.0.2.0/24       | ping| IP: 10.0.2.4        | |  |
-|  |   | Role: Git + Staging       |     | Role: Staff PC (8C) | |  |
-|  |   +---------------------------+     +---------------------+ |  |
-|  +-------------------------------------------------------------+  |
-+-------------------------------------------------------------------+
++-------------------------------------------------------------------------+
+| Physical Host: ASUS TUF F15 FX507ZV4 (Windows 11) - VirtualBox 7.2.20   |
+|                                                                         |
+|   [ Outbound Internet via VirtualBox NAT: 10.0.2.0/24, GW 10.0.2.1 ]    |
+|                 ^                                     ^                 |
+|                 | Adapter 1 (NAT)                     | Ethernet (NAT)  |
+|                 |                                     | IP: 10.0.2.3    |
+|   +-----------------------------+       +-----------------------------+ |
+|   | Linux Node: KimAmirOSA25    |       | Windows Node: lab02-windows | |
+|   | Ubuntu Server 26.04 LTS     |       | Windows 11 Enterprise (8C)  | |
+|   | Role: Git + Staging Server  |       | Role: Staff Workstation     | |
+|   +-----------------------------+       +-----------------------------+ |
+|                 | Adapter 2                           | Ethernet 2      |
+|                 | IP: 192.168.56.10                   | IP: 192.168.56.101
+|                 v                                     v                 |
+|   [========= Host-Only Studio LAN: 192.168.56.0/24 (ICMP OK) =========] |
++-------------------------------------------------------------------------+
 ```
 
 ## 3. Milestone 1 Connectivity Verification
-- Bidirectional ICMP `ping` between `KimAmirOSA25` and `lab02-windows` (`10.0.2.4`) inside `LabNet` (`10.0.2.0/24`) succeeds.
-- Verification screenshots / outputs are stored under `evidence/screenshots/`.
+- **Linux -> Windows:** `ping 192.168.56.101` from `KimAmirOSA25` (`192.168.56.10`) succeeds after enabling ICMPv4 Echo Request in Windows Defender Firewall.
+- **Windows -> Linux:** `ping 192.168.56.10` from `lab02-windows` (`192.168.56.101`) succeeds over the Host-Only LAN.
+- Both screenshots are stored in `evidence/screenshots/`.

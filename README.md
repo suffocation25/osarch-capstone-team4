@@ -3,27 +3,39 @@
 Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 web developers, 4 designers, 2 project managers, 1 sales, 1 founder).
 
 ## Team & Roles
-- **Vitalina Shemetova** (`@algolot`) - **Member 1: Linux Node, Services & Bash Automation** (Ubuntu Server setup on `KimAmirOSA25`, internal Git server & staging web server configuration, Bash automation scripts, scheduled job via `cron`/`systemd`, Linux service runbook).
-- **Inzhu Jazylbekova** (`@soeoeoeoeoe`) - **Member 2: Windows Node, PowerShell Automation & Verification** (Windows 11 workstation setup on `lab02-windows`, users/groups/NTFS permissions, PowerShell onboarding & inventory scripts, Windows runbook & verification evidence).
-- **Kim Amir** (`@suffocation25`) - **Member 3: Network, Architecture & Docs** (repository setup, network topology for 15 workstations, `README.md`, `docs/architecture.md`, `docs/decisions.md`, `docs/hardware-standard.md`, `evidence/deployment-walkthrough.md`, network/disk runbook & Week 15 swap-test coordination).
+- **Vitalina Shemetova** (`@algolot`) - **Member 1: Linux & Core Services**
+  - Ubuntu Server `26.04 LTS` setup (`KimAmirOSA25`, `192.168.56.10`) with Host-Only + NAT networking.
+  - Internal Git server (Gitea) and staging web server (Nginx) deployment.
+  - **Bash Script 1:** Cross-node / Linux user onboarding (accounts, SSH keys, role permissions for 7 developers and 4 designers).
+  - **Bash Script 2:** Scheduled job via `cron` (automated Git repository backup / staging cleanup with logging).
+  - Runbook for Git or staging web server failure + Decision 2 (Git/Web stack) in `docs/decisions.md`.
+- **Inzhu Jazylbekova** (`@soeoeoeoeoe`) - **Member 2: Windows & Automation**
+  - Windows 11 Enterprise workstation setup (`lab02-windows`, `192.168.56.101`), Host-Only networking, and ICMP firewall rules.
+  - Workstation access verification to internal Git and staging web server from Windows.
+  - **PowerShell Script:** Automated system inventory (CPU, RAM, disk, OS, IP, installed software -> unified CSV report) and Windows-side onboarding support.
+  - Runbook for Windows workstation connectivity/access failure + verification screenshots in `evidence/screenshots/`.
+- **Kim Amir** (`@suffocation25`) - **Member 3: Network, Architecture & Docs**
+  - Repository assembly (`osarch-capstone-team4`), network topology design for 15 workstations (`docs/architecture.md`), and Decision 1 (Host-Only + NAT) in `docs/decisions.md`.
+  - Role-based hardware procurement standard in KZT (`docs/hardware-standard.md`).
+  - Clean-machine rebuild guide (`evidence/deployment-walkthrough.md`), network/disk failure runbook, and Week 15 swap-test coordination.
 
 ## Client Scope (Variant 2 - Pixel Steppe Studio)
-- **Special Requirement:** Internal Git server and staging web server hosted on the Linux node (`KimAmirOSA25`), reachable from every desk.
-- **Lab Environment:** VirtualBox `7.2.20` on ASUS TUF F15 FX507ZV4 (Windows 11 host) running `KimAmirOSA25` (Ubuntu Server) and `lab02-windows` (Windows 11 Enterprise evaluation) on NAT Network `LabNet` (`10.0.2.0/24`).
+- **Client Problem:** Code is currently shared as ZIP archives over Telegram; developers use mixed setups and designers work on Windows without a shared preview server.
+- **Special Requirement:** An internal Git server and a staging web server hosted on the Linux node (`192.168.56.10`), reachable from every desk across the studio LAN.
 
 ## Repository Structure
-- `README.md` - project overview, team roles, variant scope, shell selection rationale, AI usage declaration
-- `BUILD-LOG.md` - weekly contribution log aligned with Git commit history
-- `docs/architecture.md` - studio topology for 15 workstations + VirtualBox lab diagram
-- `docs/hardware-standard.md` - role-based hardware standard in KZT (Milestone 2)
-- `docs/decisions.md` - architectural and technical decision log (options, choice, why, cost)
+- `README.md` - project overview, variant brief, role assignments, shell rationale, AI declaration
+- `BUILD-LOG.md` - weekly contribution log matching Git commit history
+- `docs/architecture.md` - 15-seat studio network design and VirtualBox Host-Only + NAT diagram
+- `docs/hardware-standard.md` - KZT hardware standard for devs, designers, PMs, and server (Milestone 2)
+- `docs/decisions.md` - technical decisions (considered, chose, why, cost) and unstated client gap resolution
 - `scripts/bash/` - Linux Bash automation scripts (Milestone 2-3)
 - `scripts/powershell/` - Windows PowerShell automation scripts (Milestone 2-3)
-- `runbooks/` - operational failure runbooks (Milestone 3)
-- `evidence/deployment-walkthrough.md` - step-by-step clean rebuild guide (Milestone 3)
-- `evidence/screenshots/` - verification screenshots and command outputs (Milestone 1 ping proof)
+- `runbooks/` - 3 operational failure runbooks (Milestone 3)
+- `evidence/deployment-walkthrough.md` - numbered rebuild steps from an empty laptop (Milestone 3)
+- `evidence/screenshots/` - verification outputs and bidirectional ping screenshots (Milestone 1)
 
 ## AI Usage Declaration
 - **Tool:** Gemini
-- **Used for:** Structuring Milestone 1 repository layout and drafting initial documentation based on team lab parameters.
-- **Files:** `README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`.
+- **Used for:** Formatting Milestone 1 Markdown documentation (`README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`) from team network measurements and role breakdown.
+- **Target files:** `README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`.
