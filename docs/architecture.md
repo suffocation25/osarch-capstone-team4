@@ -24,10 +24,10 @@ Pixel Steppe Studio employs 15 people (7 web developers, 4 designers on Windows,
 - **Hypervisor:** Oracle VirtualBox `7.2.20`
 - **Virtual Network:** NAT Network `LabNet` (`10.0.2.0/24`) - enables direct L2/L3 connectivity between guest nodes while providing outbound NAT internet access for package installation.
 
-| Node | Role | OS / Version | Subnet & IPv4 | Hardware / Notes |
+| Node | Owner Role | OS / Version | Subnet & IPv4 | Hardware / Notes |
 | --- | --- | --- | --- | --- |
-| `KimAmirOSA25` (user `amir`) | Central Linux Server (Git + Staging) | Ubuntu Server `26.04.1 LTS` | `LabNet` (`10.0.2.0/24`), DHCP/Static in `10.0.2.0/24` | VirtualBox Linux guest |
-| `lab02-windows` | Staff Windows Workstation | Windows 11 Enterprise (Evaluation) | `LabNet` (`10.0.2.0/24`), IP: `10.0.2.4` | 8 vCPU allocated (scaled 2 -> 4 -> 8 vCPU for boot stability) |
+| `KimAmirOSA25` (user `amir`) | Member 1 (Linux Server: Git + Staging) | Ubuntu Server `26.04.1 LTS` | `LabNet` (`10.0.2.0/24`) | VirtualBox Linux guest |
+| `lab02-windows` | Member 2 (Staff Windows Workstation) | Windows 11 Enterprise (Evaluation) | `LabNet` (`10.0.2.0/24`), IP: `10.0.2.4` | 8 vCPU allocated (scaled 2 -> 4 -> 8 vCPU for boot stability) |
 
 ```text
 +-------------------------------------------------------------------+
