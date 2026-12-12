@@ -4,13 +4,13 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 
 ## Team & Roles
 - **Vitalina Shemetova** (`@algolot`) - **Member 1: Linux & Core Services**
-  - Ubuntu Server `26.04 LTS` setup (`KimAmirOSA25`, `192.168.56.10`) with Host-Only + NAT networking.
+  - Ubuntu Server `26.04 LTS` node setup (`ubuntu-server`, `192.168.56.10`) with Host-Only + NAT networking.
   - Internal Git server (Gitea) and staging web server (Nginx) deployment.
-  - **Bash Script 1:** Cross-node / Linux user onboarding (accounts, SSH keys, role permissions for 7 developers and 4 designers).
+  - **Bash Script 1:** User onboarding (accounts, SSH keys, role permissions for 7 developers and 4 designers).
   - **Bash Script 2:** Scheduled job via `cron` (automated Git repository backup / staging cleanup with logging).
   - Runbook for Git or staging web server failure + Decision 2 (Git/Web stack) in `docs/decisions.md`.
 - **Inzhu Jazylbekova** (`@soeoeoeoeoe`) - **Member 2: Windows & Automation**
-  - Windows 11 Enterprise workstation setup (`lab02-windows`, `192.168.56.101`), Host-Only networking, and ICMP firewall rules.
+  - Windows 11 Enterprise Evaluation (`Build 26300`) workstation setup (`win11-workstation`, `192.168.56.101`), Host-Only networking, and ICMP firewall rules.
   - Workstation access verification to internal Git and staging web server from Windows.
   - **PowerShell Script:** Automated system inventory (CPU, RAM, disk, OS, IP, installed software -> unified CSV report) and Windows-side onboarding support.
   - Runbook for Windows workstation connectivity/access failure + verification screenshots in `evidence/screenshots/`.
@@ -22,11 +22,12 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 ## Client Scope (Variant 2 - Pixel Steppe Studio)
 - **Client Problem:** Code is currently shared as ZIP archives over Telegram; developers use mixed setups and designers work on Windows without a shared preview server.
 - **Special Requirement:** An internal Git server and a staging web server hosted on the Linux node (`192.168.56.10`), reachable from every desk across the studio LAN.
+- **Portable Virtual Lab:** Each team member reproduces the standardized VirtualBox environment locally on their own laptop using identical subnet and static IP assignments.
 
 ## Repository Structure
 - `README.md` - project overview, variant brief, role assignments, shell rationale, AI declaration
 - `BUILD-LOG.md` - weekly contribution log matching Git commit history
-- `docs/architecture.md` - 15-seat studio network design and VirtualBox Host-Only + NAT diagram
+- `docs/architecture.md` - 15-seat studio network design and portable VirtualBox Host-Only + NAT diagram
 - `docs/hardware-standard.md` - KZT hardware standard for devs, designers, PMs, and server (Milestone 2)
 - `docs/decisions.md` - technical decisions (considered, chose, why, cost) and unstated client gap resolution
 - `scripts/bash/` - Linux Bash automation scripts (Milestone 2-3)
@@ -37,5 +38,5 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 
 ## AI Usage Declaration
 - **Tool:** Gemini
-- **Used for:** Formatting Milestone 1 Markdown documentation (`README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`) from team network measurements and role breakdown.
+- **Used for:** Formatting Milestone 1 Markdown documentation (`README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`) from team network parameters and role assignments.
 - **Target files:** `README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`.
