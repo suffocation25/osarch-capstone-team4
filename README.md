@@ -25,5 +25,5 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 
 ## AI Usage Declaration
 - **Tool:** Gemini
-- **Used for:** Structuring Milestone 1 repository layout and drafting initial documentation based on team lab parameters.
-- **Files:** `README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`.
+- **Used for:** helped with questions that came up regarding milestone 1
+
