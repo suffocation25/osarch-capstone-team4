@@ -38,5 +38,4 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 
 ## AI Usage Declaration
 - **Tool:** Gemini
-- **Used for:** Formatting Milestone 1 Markdown documentation (`README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`) from team network parameters and role assignments.
-- **Target files:** `README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`.
+- **Used for:** Formatting Milestone 1 Markdown documentation 
