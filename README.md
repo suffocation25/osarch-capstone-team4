@@ -32,8 +32,8 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 - **Idempotency verification:** Re-running the exact same command logs `[SKIP]` for existing accounts, groups, and folders and exits with code `0` without errors or duplicate entries.
 
 ## Two Shells Rationale (Why Bash vs PowerShell)
-- **Why Bash (`scripts/bash/onboard-linux.sh`, `onboard-employee.sh`, and Linux scheduled job):** Ubuntu Server manages POSIX accounts (`useradd`, `usermod`, `groupadd`, `getent`), setgid shared folders (`chmod 2775`), `~/.ssh/authorized_keys`, and `cron` jobs natively in Bash with zero external runtime overhead.
-- **Why PowerShell (`scripts/powershell/onboard-windows.ps1`, `onboard-employee.ps1`, and Windows inventory):** Windows 11 manages local accounts (`Microsoft.PowerShell.LocalAccounts`), language-independent `SecurityIdentifier` (SID) group checks, NTFS ACL objects (`Get-Acl` / `Set-Acl`), and hardware telemetry (`Get-CimInstance`) natively as structured PowerShell objects rather than fragile text parsing.
+- **Why Bash (`scripts/bash/onboard-linux.sh`, `onboard-employee.sh`, and Linux scheduled job):** Ubuntu Server manages POSIX accounts (`useradd`, `usermod`, `groupadd`, `getent`), setgid shared folders (`chmod 2775`), `~/.ssh/authorized_keys`, and `cron` jobs natively in Bash with zero external runtime overhead. Linux inventory: Bash commands (`lscpu`, `free`, `df`), because they are available on Ubuntu by default.
+- **Why PowerShell (`scripts/powershell/onboard-windows.ps1`, `onboard-employee.ps1`, and Windows inventory):** Windows 11 manages local accounts (`Microsoft.PowerShell.LocalAccounts`), language-independent `SecurityIdentifier` (SID) group checks, NTFS ACL objects (`Get-Acl` / `Set-Acl`), and hardware telemetry (`Get-CimInstance`) natively as structured PowerShell objects rather than fragile text parsing. Windows inventory: PowerShell, because `Get-CimInstance` is built in and returns objects.
 
 ## Repository Structure
 - `README.md` - project overview, team roles, onboarding usage, shell rationale, AI declaration
@@ -51,13 +51,3 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 - **Used for:** Structuring Markdown documentation (`README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`) and scaffolding idempotent cross-node onboarding scripts (`scripts/bash/`, `scripts/powershell/`).
 - **Target files:** `README.md`, `BUILD-LOG.md`, `docs/architecture.md`, `docs/decisions.md`, `scripts/bash/onboard-linux.sh`, `scripts/bash/onboard-employee.sh`, `scripts/powershell/onboard-windows.ps1`, `scripts/powershell/onboard-employee.ps1`.
 
-## Member 2: Inventory
-
-Run: `powershell -ExecutionPolicy Bypass -File .\scripts\powershell\inventory.ps1`
-Output: `docs/inventory.csv` (copied from the Windows VM after the run).
-
-- PowerShell for Windows: `Get-CimInstance` is built in and returns objects.
-- Bash commands for Linux: `lscpu`, `free` and `df` are available on Ubuntu by default.
-- Passwordless access: SSH key (ed25519) from Windows to Ubuntu.
-
-The script was tested with my own Ubuntu VM at 10.0.2.4. To use another Linux node, change `$node` in the first line.
