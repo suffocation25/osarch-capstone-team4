@@ -10,6 +10,7 @@ USERNAME="$1"
 ROLE="${2:-devs}"
 WIN_TARGET="${3:-${WIN_TARGET:-vita@192.168.56.103}}"
 
+[[ "$USERNAME" =~ ^[a-z_][a-z0-9_-]{1,19}$ && "$ROLE" =~ ^[a-zA-Z]+$ ]] || exit 1
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LINUX_SCRIPT="$SCRIPT_DIR/onboard-linux.sh"
 WIN_SCRIPT="$SCRIPT_DIR/../powershell/onboard-windows.ps1"
@@ -24,6 +25,6 @@ fi
 
 echo "=== [2/2] Running Windows Node Onboarding via SSH ($WIN_TARGET) ==="
 scp "$WIN_SCRIPT" "${WIN_TARGET}:onboard-windows.ps1"
-ssh "$WIN_TARGET" "powershell -NoProfile -ExecutionPolicy Bypass -File ./onboard-windows.ps1 -Username $USERNAME -Role$ROLE"
+ssh "$WIN_TARGET" "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./onboard-windows.ps1 -Username $USERNAME -Role $ROLE"
 
 echo "=== [SUCCESS] Employee $USERNAME ($ROLE) onboarded on BOTH nodes ==="
