@@ -1,0 +1,3 @@
+﻿"hostname","os","cpu","cores","ram_gb","disk_total_gb","disk_free_gb"
+"DESKTOP-DOP72VO","Microsoft Windows 11 Enterprise Evaluation","AMD Ryzen 7 7435HS","2","4","62.9","17.9"
+"lab01-ubuntu","Ubuntu 26.04.1 LTS","AMD Ryzen 7 7435HS","2","0.9","24.4","18.9"
