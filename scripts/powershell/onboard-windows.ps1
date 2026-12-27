@@ -1,8 +1,7 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$Username,
-    [string]$Role = "devs",
-    [string]$InitialPassword = "PixelSteppe2026!"
+    [string]$Role = "devs"
 )
 
 $ErrorActionPreference = "Stop"
@@ -47,7 +46,11 @@ if ($null -eq $grp) {
 
 $usr = Get-LocalUser -Name $CleanUser -ErrorAction SilentlyContinue
 if ($null -eq $usr) {
-    $secPass = ConvertTo-SecureString -String $InitialPassword -AsPlainText -Force
+    # Generate a unique temporary password for the lab account. Reset before interactive use.
+    $bytes = New-Object byte[] 24
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    try { $rng.GetBytes($bytes) } finally { $rng.Dispose() }
+    $secPass = ConvertTo-SecureString -String ('Q9!z' + [Convert]::ToBase64String($bytes)) -AsPlainText -Force
     $usr = New-LocalUser -Name $CleanUser -Password $secPass -FullName "Pixel Steppe - $CleanUser" -Description "Role: $GroupName"
     Write-OnboardLog "[OK] Created local user $CleanUser."
 } else {
@@ -62,7 +65,7 @@ foreach ($m in $existingMembers) {
     }
 }
 if (-not $alreadyMember) {
-    Add-LocalGroupMember -Group $GroupName -Member $usr.SID
+    Add-LocalGroupMember -Group $GroupName -Member $usr
     Write-OnboardLog "[OK] Added $CleanUser to local group $GroupName."
 } else {
     Write-OnboardLog "[SKIP] $CleanUser is already a member of $GroupName."
@@ -102,3 +105,4 @@ Set-Acl -Path $SharedDir -AclObject $sharedAcl
 
 Write-OnboardLog "[DONE] NTFS Modify rights ensured and onboarding completed for $CleanUser (group: $GroupName)."
 exit 0
+
