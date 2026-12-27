@@ -9,12 +9,12 @@
 | Test | Result | Observation and evidence |
 |---|---|---|
 | SSH from Windows | Pass | Batch mode returned lab01-ubuntu and vita without a login prompt. [SSH](screenshots/ssh-passwordless-windows-to-linux.png) |
-| Inventory | Pass | Both hosts reported CPU, logical processors, RAM, OS and system volume capacity. [Execution](screenshots/inventory-execution.png) and [CSV](screenshots/inventory-csv.webp) |
+| Inventory | Pass | Both hosts reported CPU, logical processors, RAM, OS and system volume capacity. [Execution](screenshots/inventory-execution.png) and [CSV](inventory.csv) |
 | Inventory repeat | Pass | Import-Csv returned two records after rerunning. The tested inventory-vita.ps1 is included as scripts/powershell/inventory.ps1. [Repeat](screenshots/inventory-rerun.png) |
-| Recovery after partial creation | Pass | Windows created the account and group before membership failed. After the fix, the script reused both, added membership, created folders and completed Linux setup. [Recovery](screenshots/onboarding-execution.webp) |
-| Onboarding repeat | Pass | Both nodes skipped existing accounts, groups, memberships and folders and reported success. [Repeat](screenshots/onboarding-idempotency.webp) |
-| Windows verification | Pass | Enabled local testemployee, one devs membership and both folders. [Windows](screenshots/onboarding-windows-verification.webp) |
-| Ubuntu verification | Pass | id showed UID 1001 and primary GID 1001 (devs). Personal directory mode 0750, shared mode 2775. The screenshot shows a separate SSH login from Ubuntu to itself, including a failed password attempt before success. [Ubuntu](screenshots/onboarding-linux-verification.webp) |
+| Recovery after partial creation | Pass | Windows created the account and group before membership failed. After the fix, the script reused both, added membership, created folders and completed Linux setup. [Recovery](screenshots/onboarding-execution.png) |
+| Onboarding repeat | Pass | Both nodes skipped existing accounts, groups, memberships and folders and reported success. [Repeat](screenshots/onboarding-idempotency.png) |
+| Windows verification | Pass | Enabled local testemployee, one devs membership and both folders. [Windows](screenshots/onboarding-windows-verification.png) |
+| Ubuntu verification | Pass | id showed UID 1001 and primary GID 1001 (devs). Personal directory mode 0750, shared mode 2775. [Ubuntu](<screenshots/onboarding-linux-verification (2).png>) |
 | Windows access isolation | Open | icacls showed the intended Modify entries and inherited Modify for Authenticated Users on both folders. See below. |
 | Ubuntu entry point | Unverified | Ping succeeded. Windows sshd was missing at the first check. Installation started, but no successful reverse SSH session was recorded. |
 
@@ -25,7 +25,7 @@
 | DESKTOP-DOP72VO | Windows 11 Enterprise Evaluation | AMD Ryzen 7 7435HS | 2 | 4 | 62.9 | 17.9 |
 | lab01-ubuntu | Ubuntu 26.04.1 LTS | AMD Ryzen 7 7435HS | 2 | 0.9 | 24.4 | 18.9 |
 
-Capacity refers to C: and / respectively. Free space varies. The two guest clocks displayed different local times and dates during the same run.
+Capacity refers to C: and / respectively. Free space varies. [QA inventory](inventory.csv) covers these two hosts. The [second lab report](../docs/inventory.csv) covers DESKTOP-QFIFD6H and localhost on a separate setup. The two guest clocks displayed different local times and dates during the same run.
 
 ## Defects and retest
 
