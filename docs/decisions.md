@@ -79,3 +79,12 @@
 - **Cost:** A dedicated A tower (`362,490 KZT`), one backup drive (`62,390 KZT`) and a 24-port switch (`52,990 KZT`) total `477,870 KZT`. Fifteen desks, one server and one router uplink use 17 ports. The seven spare ports allow expansion.
 - **Total proposed purchase:** `8,120,220 + 477,870 = 8,598,090 KZT`. The [hardware standard](hardware-standard.md) lists vendor links, quantities and exclusions. Off-site storage is outside this estimate.
 
+## Decision (Member 1): Scheduled Cron Backup, Staging Cleanup & Systemd Auto-Recovery
+- **Author:** Kim Amir (`@suffocation25`, Member 1 - Linux & Core Services)
+- **Considered:**
+  1. Manual tar backups before major releases with no automatic service restart.
+  2. Heavy external backup agent (Bacula / Borg server) requiring extra daemons and RAM.
+  3. Native `/etc/cron.d/pixelsteppe-backup` running `backup-git-staging.sh` daily at `02:00` (archiving `/var/lib/gitea`, `/etc/gitea`, `/var/www/staging` with 7-day rotation and 3-day staging temp cleanup) paired with `systemd` `Restart=always` on `gitea.service`.
+- **Chose:** Native **`cron` nightly backup + staging cleanup script** with timestamped logging (`/var/log/pixelsteppe-backup.log`) and **`systemd` auto-restart**.
+- **Why:** Protects all studio Git repositories and staging configs automatically with near-zero idle RAM overhead and provides deterministic archive recovery for Runbook 01.
+- **Cost:** `0 KZT` (uses built-in Ubuntu `cron`, `tar`, `find`, and `systemd`).
