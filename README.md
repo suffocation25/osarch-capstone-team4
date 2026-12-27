@@ -8,7 +8,7 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
   - **Cross-Node Onboarding (`scripts/`):** Idempotent single-command employee provisioning across Linux (Bash) and Windows (PowerShell) creating accounts, role groups (`devs`, `designers`, `staff`), and folders.
   - Scheduled job (`cron` Git backup / staging cleanup) and Linux service failure runbook (Milestone 3).
 - **Inzhu Jazylbekova** (`@soeoeoeoeoe`) - **Member 2: Windows, Connectivity & Inventory Lead**
-  - Windows 11 Enterprise Evaluation (`Build 26300`) workstation setup (`192.168.56.101` / `192.168.56.103`), Windows Firewall ICMPv4 & OpenSSH Server configuration, passwordless SSH key integration.
+  - Windows 11 Enterprise Evaluation (`Build 26300`) workstation setup (`192.168.56.101` / `192.168.56.103`), Windows Firewall ICMPv4 and planned inbound OpenSSH configuration, passwordless SSH key integration.
   - **Inventory Automation (`scripts/`):** Multi-node hardware and OS inventory (CPU, RAM, disk, OS) merged into a unified CSV report.
   - Windows connectivity/access failure runbook (Milestone 3).
 - **Vitalina Shemetova** (`@algolot`) - **Member 3: Network, Architecture, Hardware Standard & Docs/QA Lead**
@@ -20,20 +20,37 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 - **Client Problem:** Code is shared as ZIP archives over Telegram; developers use mixed setups and designers work on Windows without a shared preview server.
 - **Special Requirement:** An internal Git server (Gitea) and a staging web server (Nginx) hosted on the Linux node (`192.168.56.10`), reachable from every desk across the studio LAN (`192.168.56.0/24`).
 
-## Onboarding Automation Usage (Milestone 2)
-- **Single command from Windows (PowerShell as Administrator):**
-  ```powershell
-  .\scripts\powershell\onboard-employee.ps1 -Username aibek -Role devs -LinuxUser vita -LinuxHost 192.168.56.10
-  ```
-- **Single command from Linux (Ubuntu terminal):**
-  ```bash
-  bash scripts/bash/onboard-employee.sh aibek devs vita@192.168.56.103
-  ```
-- **Idempotency verification:** Re-running the exact same command logs `[SKIP]` for existing accounts, groups, and folders and exits with code `0` without errors or duplicate entries.
+## Milestone 2 demo
+
+Run from the repository root in elevated Windows PowerShell. Keep both VMs online. Ubuntu needs SSH, Bash and sudo access for vita. Verify the host fingerprint and set up key authentication before the demo. The SSH login uses a key. A separate Ubuntu sudo prompt is expected.
+
+~~~powershell
+ssh -o BatchMode=yes vita@192.168.56.10 hostname
+$login = 'demoemployee'
+.\scripts\powershell\onboard-employee.ps1 -Username $login -Role devs
+.\scripts\powershell\onboard-employee.ps1 -Username $login -Role devs
+Get-LocalUser -Name $login
+Get-LocalGroupMember -Group devs
+ssh vita@192.168.56.10 "id $login"
+.\scripts\powershell\inventory.ps1
+Import-Csv .\scripts\powershell\inventory.csv | Format-List *
+~~~
+
+Choose an unused lowercase login for the first run. Use devs, designers or staff. The second run should skip existing objects. The Windows launcher invokes Bash on Ubuntu. Account creation does not provide interactive credentials. Set credentials separately before staff login.
+
+Inventory replaces inventory.csv beside the script. To change hosts, pass -Node user@address to inventory.ps1 and -LinuxUser and -LinuxHost to onboard-employee.ps1. The [QA report](evidence/qa-tests.md) covers both nodes and the inherited Windows access issue.
+
+### Optional Ubuntu entry point
+
+This direction requires a working Windows SSH server and an administrative session. It has not been verified on the QA VMs.
+
+~~~bash
+bash scripts/bash/onboard-employee.sh demoemployee devs vita@192.168.56.103
+~~~
 
 ## Two Shells Rationale (Why Bash vs PowerShell)
-- **Why Bash (`scripts/bash/onboard-linux.sh`, `onboard-employee.sh`, and Linux scheduled job):** Ubuntu Server manages POSIX accounts (`useradd`, `usermod`, `groupadd`, `getent`), setgid shared folders (`chmod 2775`), `~/.ssh/authorized_keys`, and `cron` jobs natively in Bash with zero external runtime overhead. Linux inventory: Bash commands (`lscpu`, `free`, `df`), because they are available on Ubuntu by default.
-- **Why PowerShell (`scripts/powershell/onboard-windows.ps1`, `onboard-employee.ps1`, and Windows inventory):** Windows 11 manages local accounts (`Microsoft.PowerShell.LocalAccounts`), language-independent `SecurityIdentifier` (SID) group checks, NTFS ACL objects (`Get-Acl` / `Set-Acl`), and hardware telemetry (`Get-CimInstance`) natively as structured PowerShell objects rather than fragile text parsing. Windows inventory: PowerShell, because `Get-CimInstance` is built in and returns objects.
+- **Why Bash (`scripts/bash/onboard-linux.sh`, `onboard-employee.sh`, and Linux scheduled job):** Ubuntu Server manages POSIX accounts (`useradd`, `usermod`, `groupadd`, `getent`), setgid shared folders (`chmod 2775`), `~/.ssh/authorized_keys`, and `cron` jobs natively in Bash with zero external runtime overhead.
+- **Why PowerShell (`scripts/powershell/onboard-windows.ps1`, `onboard-employee.ps1`, and Windows inventory):** Windows 11 manages local accounts (`Microsoft.PowerShell.LocalAccounts`), language-independent `SecurityIdentifier` (SID) group checks, NTFS ACL objects (`Get-Acl` / `Set-Acl`), and hardware telemetry (`Get-CimInstance`) natively as structured PowerShell objects rather than fragile text parsing.
 
 ## Repository Structure
 - `README.md` - project overview, team roles, onboarding usage, shell rationale, AI declaration
@@ -51,3 +68,6 @@ Capstone project repository for **Variant 2: Pixel Steppe Studio** (15 staff: 7 
 - **Used for:** Structuring Markdown documentation (`README.md`, `docs/architecture.md`, `docs/decisions.md`, `BUILD-LOG.md`) and scaffolding idempotent cross-node onboarding scripts (`scripts/bash/`, `scripts/powershell/`).
 - **Target files:** `README.md`, `BUILD-LOG.md`, `docs/architecture.md`, `docs/decisions.md`, `scripts/bash/onboard-linux.sh`, `scripts/bash/onboard-employee.sh`, `scripts/powershell/onboard-windows.ps1`, `scripts/powershell/onboard-employee.ps1`.
 
+- **Tool:** ChatGPT
+- **Used for:** Hardware comparison and budgeting, SSH troubleshooting, inventory adaptation, onboarding fixes, verification steps and QA documentation.
+- **Target files:** `docs/hardware-standard.md`, `docs/decisions.md`, `scripts/powershell/inventory.ps1`, `scripts/powershell/onboard-employee.ps1`, `scripts/powershell/onboard-windows.ps1`, `scripts/bash/onboard-employee.sh`, `README.md`, `BUILD-LOG.md`, `evidence/qa-tests.md`.
