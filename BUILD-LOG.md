@@ -7,5 +7,5 @@
 
 ## Weeks 11-12 - Milestone 2 (by 27 December)
 - **Kim Amir (`@suffocation25`) - Member 1 (Onboarding Lead):** Implemented idempotent Linux onboarding (`scripts/bash/onboard-linux.sh`), Windows local account/NTFS onboarding (`scripts/powershell/onboard-windows.ps1`), and single-command SSH orchestrators (`scripts/powershell/onboard-employee.ps1`, `scripts/bash/onboard-employee.sh`); added Two Shells Rationale in `README.md` and Decision 5 in `docs/decisions.md`.
-- **Inzhu Jazylbekova (`@soeoeoeoeoe`) - Member 2 (Inventory & Integration Lead):** OpenSSH key-based cross-node integration and multi-node hardware/OS CSV inventory script in `scripts/`.
+- **Inzhu Jazylbekova (`@soeoeoeoeoe`) - Member 2 (Inventory & Integration Lead):** OpenSSH key-based cross-node integration and multi-node hardware/OS CSV inventory script set up passwordless SSH (ed25519) from Windows to Ubuntu (10.0.2.4) and added inventory.ps1, which merges both nodes into one CSV.
 - **Vitalina Shemetova (`@algolot`) - Member 3 (Hardware, Docs & QA Lead):** Role-based hardware standard with KZT prices from Kazakh vendors (`docs/hardware-standard.md`), additional procurement decisions in `docs/decisions.md`, and double-run idempotency QA testing.
