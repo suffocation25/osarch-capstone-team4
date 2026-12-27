@@ -48,3 +48,34 @@
 - **Chose:** **OpenSSH cross-node orchestration + native Bash (`onboard-linux.sh`) and PowerShell (`onboard-windows.ps1`) scripts**.
 - **Why:** OpenSSH is built into both Ubuntu Server `26.04` and Windows 11 (`OpenSSH.Server`), uses one protocol (TCP 22) for both onboarding and inventory, and `SID`-based checks avoid Russian/English locale errors when re-running the command.
 - **Cost:** `0 KZT` (built-in OpenSSH components on Ubuntu and Windows 11).
+
+## Decision 6: Workstation Hardware by Role
+- **Author:** Vitalina Shemetova (`@algolot`, Member 3)
+- **Considered:** Using the [hardware standard](hardware-standard.md) prices dated 27 December 2026, compare towers alone to isolate the hardware cost.
+  1. **15 A towers** (i5-14400, 16 GB, 512 GB SSD) cost `5,437,350 KZT`. This is the cheapest fleet, but large layered design files and concurrent applications compete for 16 GB of RAM.
+  2. **15 B towers** (i5-14400, 32 GB, 1 TB SSD, RTX 3050) cost `9,005,850 KZT`. A single configuration simplifies replacements but gives every desk a dedicated GPU.
+  3. **11 A and 4 B towers** cost `6,388,950 KZT`.
+- **Chose:** Plan for A at seven developer desks and four office desks, and B at the four Windows design desks.
+- **Why:** Developers use editors, browsers and local services. Managers, sales and the founder mostly review builds and documents. Designers have the strongest case for extra memory, asset storage and GPU acceleration. Test a large design file and the heaviest developer build before ordering. If developers experience sustained swapping, quote a RAM upgrade separately.
+- **Cost:** The mixed fleet costs `951,600 KZT` more than all A and saves `2,616,900 KZT` against all B. The server is accounted for separately in Decision 8.
+
+## Decision 7: Desktop OS and Licence Budget
+- **Author:** Vitalina Shemetova (`@algolot`, Member 3)
+- **Considered:**
+  1. **Windows 11 Pro on all 15 desks** simplifies desktop support and costs `1,544,850 KZT` for OEM licences.
+  2. **Ubuntu Desktop LTS for seven developers and Windows 11 Pro for eight other employees** costs `823,920 KZT` for eight OEM licences and requires support for two desktop systems.
+- **Chose:** Budget for the mixed deployment, subject to checking developer tools and build dependencies on Ubuntu. Keep Windows for four designers, two project managers, sales and the founder.
+- **Why:** A shared Linux toolchain lets developers reproduce issues from the Ubuntu staging host. Windows preserves the design team's current workflow. Decision 3 covers the evaluation VM only. For the studio, order each OEM licence with its PC.
+- **Cost:** Seven fewer licences save `720,930 KZT`. With the towers from Decision 6 and 15 monitor and keyboard/mouse sets at `60,490 KZT` per desk, the complete workstation budget is `8,120,220 KZT`.
+
+## Decision 8: Storage for Gitea and Staging Backups
+- **Author:** Vitalina Shemetova (`@algolot`, Member 3)
+- **Considered:**
+  1. **Copies on the server's internal SSD** add `0 KZT` but a failed drive would destroy both the repositories and their local copies.
+  2. **One external 1 TB Transcend ESD380C** adds `62,390 KZT` and keeps a separate copy if the internal SSD fails.
+  3. **Two identical external SSDs in rotation** add `124,780 KZT` and allow one copy to stay offline. Someone must rotate the drives and check backup freshness.
+- **Chose:** Include one external SSD in the initial budget for the scheduled job planned in Decision 4. Add an off-site copy before production use.
+- **Why:** All 15 desks depend on one Ubuntu host for Gitea and Nginx. A separate drive allows recovery after internal disk failure, although service stays offline during restoration. A connected drive remains exposed to damage affecting the whole host. Before rollout, restore a repository, the Gitea database and configuration, and the Nginx staging configuration on a test host.
+- **Cost:** A dedicated A tower (`362,490 KZT`), one backup drive (`62,390 KZT`) and a 24-port switch (`52,990 KZT`) total `477,870 KZT`. Fifteen desks, one server and one router uplink use 17 ports. The seven spare ports allow expansion.
+- **Total proposed purchase:** `8,120,220 + 477,870 = 8,598,090 KZT`. The [hardware standard](hardware-standard.md) lists vendor links, quantities and exclusions. Off-site storage is outside this estimate.
+
